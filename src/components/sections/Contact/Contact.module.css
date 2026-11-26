@@ -1,5 +1,5 @@
 .contact {
-  background: var(--clr-bg-alt);
+  background: var(--clr-bg-2);
   position: relative;
   overflow: clip; /* clip, not hidden: focusing a field must not scroll the section sideways */
 }
@@ -7,69 +7,65 @@
 .contact::after {
   content: '';
   position: absolute;
-  top: -120px;
+  top: 0;
   right: -200px;
-  width: 640px;
-  height: 640px;
-  background: radial-gradient(circle, rgba(106, 75, 240, 0.18) 0%, transparent 70%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 164, 100, 0.06) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .inner {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: var(--space-lg);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
   align-items: start;
 }
 
-.intro {
-  max-width: 460px;
-  margin: 1.25rem 0 2rem;
-  font-size: 1.075rem;
-  color: var(--clr-text-2);
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 2rem;
 }
+.title em { font-style: italic; color: var(--clr-gold); }
 
 .links {
-  display: grid;
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .link {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  background: var(--clr-surface);
-  font-size: 1.05rem;
-  font-weight: 700;
-  transition: border-color 0.2s;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--clr-muted);
+  transition: color 0.2s;
 }
-.link:hover { border-color: var(--clr-border-hover); }
+.link:hover { color: var(--clr-gold); }
 
+/* Email / phone / WhatsApp / Instagram: small label above the value */
+.links li { list-style: none; }
+.link { flex-direction: column; align-items: flex-start; gap: 0.2rem; font-size: 0.95rem; color: var(--clr-cream); }
 .linkLabel {
-  font-size: 0.75rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--clr-text-3);
+  color: var(--clr-gold);
 }
+.linkIcon   { color: var(--clr-gold); }
 
 /* Form */
-.right {
-  padding: 2rem;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  background: var(--clr-surface);
-}
-
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.25rem;
 }
 
 .formGroup {
@@ -79,51 +75,42 @@
 }
 
 .formGroup label {
-  font-size: 0.875rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  color: var(--clr-text);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
 }
 
 .formGroup input,
 .formGroup select,
 .formGroup textarea {
   background: var(--clr-bg);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-sm);
-  color: var(--clr-text);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-cream);
   font-family: var(--font-body);
-  font-size: 1rem;
-  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  padding: 0.85rem 1rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s;
   resize: vertical;
   appearance: none;
 }
 
-.formGroup select {
-  background-image: linear-gradient(45deg, transparent 50%, var(--clr-text-2) 50%),
-    linear-gradient(135deg, var(--clr-text-2) 50%, transparent 50%);
-  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-  padding-right: 2.5rem;
-}
-
 .formGroup input::placeholder,
 .formGroup textarea::placeholder {
-  color: var(--clr-text-3);
+  color: var(--clr-muted);
 }
 
 .formGroup input:focus,
 .formGroup select:focus,
 .formGroup textarea:focus {
-  border-color: var(--clr-accent-text);
-  box-shadow: 0 0 0 3px var(--clr-accent-soft);
+  border-color: var(--clr-gold);
 }
 
 .formGroup select option {
   background: var(--clr-bg);
-  color: var(--clr-text);
+  color: var(--clr-cream);
 }
 
 .submitBtn {
@@ -131,37 +118,54 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 1rem 2rem;
-  border-radius: 999px;
+  padding: 0.9rem 2rem;
   font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 700;
-  background: var(--clr-accent);
-  color: #fff;
-  transition: background 0.2s, transform 0.2s;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--clr-gold);
+  color: var(--clr-bg);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
 }
 .submitBtn:hover:not(:disabled) {
-  background: var(--clr-accent-hover);
-  transform: translateY(-1px);
+  background: var(--clr-cream);
+  transform: translateY(-2px);
 }
 .submitBtn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+  .inner { grid-template-columns: 1fr; }
+}
+
+.intro {
+  max-width: 460px;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  color: rgba(245, 240, 232, 0.75);
+  line-height: 1.8;
+}
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.1rem;
+  gap: 1.25rem;
 }
 
 .optional {
   font-weight: 500;
-  color: var(--clr-text-3);
+  letter-spacing: 0.1em;
+  text-transform: none;
+  opacity: 0.8;
 }
 
-.formGroup [aria-invalid="true"] { border-color: #e0715e; }
+.formGroup [aria-invalid="true"] { border-color: #c0614f; }
 
 .fieldError {
-  font-size: 0.85rem;
-  color: #f19a88;
+  font-size: 0.78rem;
+  color: #e08a78;
 }
 
 .honeypot {
@@ -174,18 +178,15 @@
 
 .notice {
   padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
   border: 1px solid;
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
 }
-.noticeSuccess { border-color: #3c8a54; background: rgba(60, 138, 84, 0.15); color: #b3e3c0; }
-.noticeError   { border-color: #e0715e; background: rgba(224, 113, 94, 0.12); color: #f19a88; }
-
-@media (max-width: 900px) {
-  .inner { grid-template-columns: 1fr; }
-}
+.noticeSuccess { border-color: #2d6a3f; background: rgba(45, 106, 63, 0.15); color: #a8d8b5; }
+.noticeError   { border-color: #c0614f; background: rgba(192, 97, 79, 0.12); color: #e08a78; }
 
 @media (max-width: 480px) {
   .row { grid-template-columns: 1fr; }
-  .right { padding: 1.25rem; }
 }
+
+.inner h2 { margin-bottom: 2rem; }

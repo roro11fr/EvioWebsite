@@ -17,9 +17,9 @@ export default function HeroReel({ lang }: { lang: Lang }) {
   };
 
   return (
-    <div className="container">
-      <p className={styles.reelLabel}>{t.hero.reelLabel}</p>
-      <ul className={styles.reel}>
+    <div>
+      <p className={styles.picksLabel}>{t.hero.reelLabel}</p>
+      <ul className={styles.picks}>
         {reel.map((item) => (
           <li key={item.id}>
             <button

@@ -44,7 +44,7 @@ export default function Work({ lang, variant = 'home' }: { lang: Lang; variant?:
         <div className={styles.header}>
           <Reveal>
             <SectionLabel>{t.label}</SectionLabel>
-            <Heading className="sectionTitle">{t.title}</Heading>
+            <Heading className="sectionTitle">{t.titleLine}<br /><em>{t.titleItalic}</em></Heading>
           </Reveal>
           <Reveal delay={1}>
             <p className="sectionIntro">{t.intro}</p>

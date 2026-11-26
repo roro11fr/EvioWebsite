@@ -1,43 +1,90 @@
-.about { background: var(--clr-bg-alt); }
+.about { background: var(--clr-bg-2); }
 
 .grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: var(--space-lg);
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: var(--space-lg);
+}
+.title em { font-style: italic; color: var(--clr-gold); }
+
+.stats {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.stat { display: flex; flex-direction: column; }
+
+.statNumber {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--clr-gold);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  margin-top: 0.4rem;
 }
 
 .body {
-  margin-top: 1.25rem;
-  font-size: 1.075rem;
-  color: var(--clr-text-2);
+  font-size: 1.05rem;
+  color: rgba(245, 240, 232, 0.75);
+  line-height: 1.85;
+  margin-bottom: 1.5rem;
 }
-.body:last-of-type { margin-bottom: 2rem; }
 
+@media (max-width: 768px) {
+  .grid  { grid-template-columns: 1fr; }
+  .stats { flex-direction: column; gap: 1.5rem; }
+}
+
+/* Three pillars (Strategy / Production / Campaigns) */
 .pillars {
-  display: grid;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  border-top: 1px solid var(--clr-border);
 }
 
 .pillar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.5rem 1.75rem;
-  border: 1px solid var(--clr-border);
-  border-left: 3px solid var(--clr-accent);
-  border-radius: var(--radius);
-  background: var(--clr-surface);
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .pillarTitle {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--clr-gold);
+  line-height: 1.1;
 }
 
-.pillarText { color: var(--clr-text-2); }
+.pillarText {
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  line-height: 1.6;
+}
 
-@media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr; }
+@media (max-width: 480px) {
+  .pillar { grid-template-columns: 1fr; gap: 0.25rem; }
 }

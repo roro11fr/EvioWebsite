@@ -117,7 +117,7 @@ export default function Contact({ lang }: { lang: Lang }) {
           <div className={styles.left}>
             <Reveal>
               <SectionLabel>{t.label}</SectionLabel>
-              <h2 className="sectionTitle">{t.title}</h2>
+              <h2 className="sectionTitle">{t.titleLine}<br /><em>{t.titleItalic}</em></h2>
             </Reveal>
             <Reveal delay={1}>
               <p className={styles.intro}>{t.intro}</p>

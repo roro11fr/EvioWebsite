@@ -1,4 +1,5 @@
 import Hero         from '@/components/sections/Hero/Hero';
+import Marquee      from '@/components/sections/Marquee/Marquee';
 import Services     from '@/components/sections/Services/Services';
 import Work         from '@/components/sections/Work/Work';
 import Testimonials from '@/components/sections/Testimonials/Testimonials';
@@ -13,6 +14,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
       <Hero lang={lang} />
+      <Marquee lang={lang} />
       <Services lang={lang} />
       <Work lang={lang} />
       <Testimonials lang={lang} />

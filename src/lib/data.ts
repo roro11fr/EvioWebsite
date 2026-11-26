@@ -30,6 +30,15 @@ export type ServiceKey = 'strategy' | 'production' | 'social' | 'ads' | 'design'
 
 export const SERVICE_KEYS: ServiceKey[] = ['strategy', 'production', 'social', 'ads', 'design', 'web'];
 
+export const serviceIcons: Record<ServiceKey, string> = {
+  strategy: '◇',
+  production: '▶',
+  social: '◈',
+  ads: '◉',
+  design: '▣',
+  web: '◆',
+};
+
 // ── VIDEO SELECTION (hero) ──────────────────────────────────
 // Short selection of work shown right under the main message.
 // `poster` lives in /public/portfolio (see tools/make_portfolio_posters.mjs).
@@ -408,23 +417,28 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     sub: string;
     primary: string;
     secondary: string;
+    scroll: string;
+    reel: string[];
     reelLabel: string;
     play: string;
   };
   services: {
     label: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     intro: string;
     items: Record<ServiceKey, ServiceText>;
     cta: string;
   };
   work: {
     label: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     intro: string;
     cardButton: string;
     viewAll: string;
@@ -443,27 +457,32 @@ export interface Dictionary {
   };
   results: {
     label: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     intro: string;
     cardButton: string;
+    proof: string;
     note: string;
   };
   about: {
     label: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     body: string[];
     pillars: Pillar[];
     button: string;
   };
   process: {
     label: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     intro: string;
     steps: Step[];
   };
   contact: {
     label: string;
-    title: string;
+    titleLine: string;
+    titleItalic: string;
     intro: string;
     emailLabel: string;
     phoneLabel: string;
@@ -513,16 +532,20 @@ const ro: Dictionary = {
   },
   hero: {
     eyebrow: 'Agenție de marketing · Producție video',
-    title: 'Marketing și conținut pentru afacerea ta.',
+    titleLine: 'Marketing și conținut',
+    titleItalic: 'pentru afacerea ta.',
     sub: 'Creăm conținut video și foto, administrăm comunicarea pe social media și gestionăm campanii de promovare, pornind de la obiectivele afacerii tale.',
     primary: 'Vezi proiectele',
     secondary: 'Discută cu noi',
+    scroll: 'Descoperă mai mult',
+    reel: ['MARKETING', 'CONȚINUT', 'PRODUCȚIE', 'SOCIAL MEDIA', 'CAMPANII', 'BRAND'],
     reelLabel: 'Din lucrările recente',
     play: 'Redă clipul',
   },
   services: {
     label: 'Servicii',
-    title: 'Cum te putem ajuta',
+    titleLine: 'Cum te putem',
+    titleItalic: 'ajuta.',
     intro:
       'Putem prelua toată comunicarea afacerii tale sau doar partea de care ai nevoie acum. Fiecare colaborare pornește de la obiectivele tale.',
     items: {
@@ -561,7 +584,8 @@ const ro: Dictionary = {
   },
   work: {
     label: 'Proiecte',
-    title: 'Clienți și proiecte',
+    titleLine: 'Clienți și',
+    titleItalic: 'proiecte.',
     intro:
       'Câteva dintre afacerile cu care lucrăm. Deschide o colaborare ca să vezi ce am realizat și o parte din materiale.',
     cardButton: 'Vezi colaborarea',
@@ -582,15 +606,18 @@ const ro: Dictionary = {
   },
   results: {
     label: 'Rezultate',
-    title: 'Rezultate din colaborările noastre',
+    titleLine: 'Rezultate din',
+    titleItalic: 'colaborările noastre.',
     intro:
       'Patru exemple de conținut organic și promovare plătită, cu cifre din conturile clienților.',
     cardButton: 'Vezi proiectul',
+    proof: 'Dovezi: capturi din Meta Business Suite',
     note: 'Cifrele sunt vizualizări la nivelul conturilor, raportate de Meta pentru perioada indicată, nu persoane unice sau vânzări. Procentele compară cu perioada anterioară de aceeași durată.',
   },
   about: {
     label: 'Despre noi',
-    title: 'Merită să fii relevant!',
+    titleLine: 'Merită să fii',
+    titleItalic: 'relevant!',
     body: [
       'EVIO Production este o agenție de marketing cu echipă proprie de producție video și foto. Lucrăm cu afaceri care vor să comunice constant online și au nevoie de un partener care să se ocupe de tot drumul, de la plan până la publicare și promovare.',
       'Pentru că filmăm, montăm și administrăm comunicarea în aceeași echipă, materialele ajung mai repede online, iar campaniile pornesc de la conținut făcut special pentru ele.',
@@ -604,7 +631,8 @@ const ro: Dictionary = {
   },
   process: {
     label: 'Cum lucrăm',
-    title: 'Cum lucrăm împreună',
+    titleLine: 'Cum lucrăm',
+    titleItalic: 'împreună.',
     intro: 'O colaborare de marketing are cinci etape, pe care le reluăm în fiecare lună.',
     steps: [
       {
@@ -636,7 +664,8 @@ const ro: Dictionary = {
   },
   contact: {
     label: 'Contact',
-    title: 'Hai să discutăm despre afacerea ta',
+    titleLine: 'Hai să discutăm despre',
+    titleItalic: 'afacerea ta.',
     intro:
       'Spune-ne pe scurt cu ce se ocupă afacerea ta și de ce ai nevoie. Revenim cu o propunere de colaborare sau cu câteva întrebări ca să o putem pregăti.',
     emailLabel: 'Email',
@@ -687,16 +716,20 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: 'Marketing agency · Video production',
-    title: 'Marketing and content for your business.',
+    titleLine: 'Marketing and content',
+    titleItalic: 'for your business.',
     sub: 'We create video and photo content, manage your social media, and run promotional campaigns, starting from your business goals.',
     primary: 'View projects',
     secondary: 'Talk to us',
+    scroll: 'Explore more',
+    reel: ['MARKETING', 'CONTENT', 'PRODUCTION', 'SOCIAL MEDIA', 'CAMPAIGNS', 'BRAND'],
     reelLabel: 'From our recent work',
     play: 'Play video',
   },
   services: {
     label: 'Services',
-    title: 'How we can help',
+    titleLine: 'How we',
+    titleItalic: 'can help.',
     intro:
       'We can take over all of your business communication or just the part you need right now. Every collaboration starts from your goals.',
     items: {
@@ -735,7 +768,8 @@ const en: Dictionary = {
   },
   work: {
     label: 'Projects',
-    title: 'Clients and projects',
+    titleLine: 'Clients and',
+    titleItalic: 'projects.',
     intro:
       'Some of the businesses we work with. Open a collaboration to see what we did and some of the work.',
     cardButton: 'View collaboration',
@@ -756,14 +790,17 @@ const en: Dictionary = {
   },
   results: {
     label: 'Results',
-    title: 'Results from our collaborations',
+    titleLine: 'Results from',
+    titleItalic: 'our collaborations.',
     intro: 'Four examples of organic content and paid promotion, with figures from our clients’ accounts.',
     cardButton: 'View project',
+    proof: 'Proof: Meta Business Suite screenshots',
     note: 'Figures are account-level views reported by Meta for the stated period, not unique people or sales. Percentages compare with the previous period of the same length.',
   },
   about: {
     label: 'About us',
-    title: 'Your brand deserves to matter.',
+    titleLine: 'Your brand',
+    titleItalic: 'deserves to matter.',
     body: [
       'EVIO Production is a marketing agency with its own video and photo production team. We work with businesses that want to communicate consistently online and need a partner to handle the whole process, from planning to publishing and promotion.',
       'Because filming, editing, and communication management happen in the same team, content goes live faster and campaigns start from material made specifically for them.',
@@ -777,7 +814,8 @@ const en: Dictionary = {
   },
   process: {
     label: 'How we work',
-    title: 'How we work together',
+    titleLine: 'How we',
+    titleItalic: 'work together.',
     intro: 'A marketing collaboration has five stages, which we repeat every month.',
     steps: [
       {
@@ -809,7 +847,8 @@ const en: Dictionary = {
   },
   contact: {
     label: 'Contact',
-    title: 'Let’s talk about your business',
+    titleLine: 'Let’s talk about',
+    titleItalic: 'your business.',
     intro:
       'Tell us briefly what your business does and what you need. We’ll come back with a collaboration proposal or a few questions to help us prepare one.',
     emailLabel: 'Email',

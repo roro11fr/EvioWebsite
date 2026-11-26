@@ -11,11 +11,31 @@ export default function About({ lang }: { lang: Lang }) {
     <section className={`${styles.about} section`} id="about">
       <div className="container">
         <div className={styles.grid}>
-          <div>
+          {/* Left */}
+          <div className={styles.left}>
             <Reveal>
               <SectionLabel>{t.label}</SectionLabel>
-              <h2 className="sectionTitle">{t.title}</h2>
             </Reveal>
+            <Reveal delay={1}>
+              <h2 className={styles.title}>
+                {t.titleLine}<br /><em>{t.titleItalic}</em>
+              </h2>
+            </Reveal>
+            {/* Three pillars. Swap for `t.stats` once the numbers are confirmed. */}
+            <ul className={styles.pillars}>
+              {t.pillars.map((p, i) => (
+                <Reveal key={p.title} delay={(i + 2) as 2 | 3 | 4} as="li">
+                  <div className={styles.pillar}>
+                    <span className={styles.pillarTitle}>{p.title}</span>
+                    <span className={styles.pillarText}>{p.text}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right */}
+          <div className={styles.right}>
             {t.body.map((para, i) => (
               <Reveal key={i} delay={(i + 1) as 1 | 2}>
                 <p className={styles.body}>{para}</p>
@@ -25,15 +45,6 @@ export default function About({ lang }: { lang: Lang }) {
               <Button href="#contact" variant="outline">{t.button}</Button>
             </Reveal>
           </div>
-
-          <ul className={styles.pillars}>
-            {t.pillars.map((p, i) => (
-              <Reveal key={p.title} delay={(i + 1) as 1 | 2 | 3} as="li" className={styles.pillar}>
-                <span className={styles.pillarTitle}>{p.title}</span>
-                <span className={styles.pillarText}>{p.text}</span>
-              </Reveal>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

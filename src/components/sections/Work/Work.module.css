@@ -56,14 +56,14 @@
 
 .wordmark {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.15;
   text-align: center;
   color: var(--clr-text);
 }
-.wordmarkLarge { font-size: 1.5rem; text-align: left; }
+.wordmarkLarge { font-size: 1.7rem; text-align: left; }
 
 .cardBody {
   display: flex;
@@ -75,8 +75,8 @@
 
 .cardName {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .cardServices {
@@ -94,7 +94,9 @@
 .cardLink {
   margin-top: auto;
   padding-top: 0.75rem;
-  font-size: 0.925rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   font-weight: 700;
   color: var(--clr-accent-text);
 }
@@ -118,7 +120,7 @@
   overflow: auto;
 }
 .dialog::backdrop {
-  background: rgba(10, 10, 14, 0.8);
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(6px);
 }
 
@@ -147,7 +149,7 @@
 .close {
   flex-shrink: 0;
   padding: 0.5rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--clr-text-2);
@@ -162,7 +164,7 @@
 }
 .chips li {
   padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--clr-accent-soft);
   font-size: 0.85rem;
   font-weight: 600;
@@ -231,7 +233,7 @@
   padding-left: 3px;
   border-radius: 50%;
   background: var(--clr-accent);
-  color: #fff;
+  color: var(--clr-on-accent);
   font-size: 0.8rem;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s;
@@ -263,9 +265,10 @@
 }
 .metrics li { display: flex; flex-direction: column; gap: 0.2rem; }
 .metricValue {
+  font-variant-numeric: lining-nums;
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 2rem;
+  font-weight: 300;
   letter-spacing: -0.02em;
   color: var(--clr-accent-text);
 }
@@ -322,3 +325,7 @@
   .materials { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; }
   .materials li { flex-shrink: 0; height: 320px; }
 }
+
+/* The custom cursor cannot render above the top-layer dialog — use the system cursor here */
+.dialog, .dialog * { cursor: auto; }
+.dialog button, .dialog a { cursor: pointer; }

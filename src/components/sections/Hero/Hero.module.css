@@ -1,72 +1,166 @@
 .hero {
   position: relative;
-  padding-top: calc(var(--nav-h) + clamp(3rem, 8vh, 6rem));
-  padding-bottom: var(--space-lg);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
   overflow: hidden;
+}
+
+/* ── Background ─────────────────────────────────────────────── */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(106, 75, 240, 0.28), transparent 70%),
-    radial-gradient(40rem 24rem at -10% 30%, rgba(74, 48, 168, 0.22), transparent 70%),
-    var(--clr-bg);
+    radial-gradient(ellipse at 60% 50%, rgba(201, 164, 100, 0.07) 0%, transparent 70%),
+    linear-gradient(to bottom, rgba(29, 29, 32, 0.3) 0%, rgba(29, 29, 32, 0.95) 100%);
 }
 
-.content { position: relative; }
+.reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  opacity: 0.04;
+}
 
+.reelTrack {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: reel-scroll 25s linear infinite;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 18vw, 18rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--clr-gold);
+  letter-spacing: -0.04em;
+}
+
+/* ── Content ────────────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--nav-h);
+  padding-inline: 2.5rem;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* CSS entry animation */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.anim {
+
+.animItem {
   opacity: 0;
-  animation: fadeUp 0.7s var(--ease-out) forwards;
+  animation: fadeUp 0.8s var(--ease-out) forwards;
 }
 
 .eyebrow {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--clr-border-hover);
-  border-radius: 999px;
-  background: var(--clr-accent-soft);
-  font-size: 0.85rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--clr-accent-text);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--clr-gold);
+  margin-bottom: 1.5rem;
 }
 
 .title {
-  font-size: clamp(2.5rem, 6.2vw, 5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  max-width: 14ch;
-  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8.5vw, 9rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
+.titleLine   { display: block; }
+.titleItalic { display: block; font-style: italic; color: var(--clr-gold); }
+
 .sub {
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  color: var(--clr-text-2);
-  max-width: 620px;
-  margin-bottom: 2.25rem;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--clr-muted);
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  max-width: 540px;
 }
 
 .actions {
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
-/* ── Video selection ────────────────────────────────────────── */
-.reelWrap { margin-top: clamp(3rem, 7vh, 4.5rem); }
-
-.reelLabel {
-  margin-bottom: 1rem;
-  font-size: 0.85rem;
+/* ── Scroll indicator ───────────────────────────────────────── */
+.scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  color: var(--clr-text-3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
 }
 
-.reel {
+.scrollLine {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--clr-gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .content { padding-inline: 1.25rem; }
+  .scroll  { display: none; }
+}
+
+@media (max-width: 480px) {
+  .actions { flex-direction: column; }
+}
+.scroll:hover { color: var(--clr-gold); }
+
+/* ── Video selection (under the main message) ───────────────── */
+.hero { padding-block: calc(var(--nav-h) + 2rem) 5rem; }
+.reelWrap { margin-top: 3.5rem; }
+
+.picksLabel {
+  margin-bottom: 1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+}
+
+.picks {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.75rem;
+  gap: 2px;
 }
 
 .tile {
@@ -74,18 +168,18 @@
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--clr-surface);
+  background: var(--clr-bg-3);
   text-align: left;
 }
 .tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--ease-out);
+  filter: brightness(0.9);
+  transition: transform 0.7s var(--ease-out), filter 0.4s;
 }
-.tile:hover img { transform: scale(1.05); }
+.tile:hover img { transform: scale(1.05); filter: none; }
 
 .tileFoot {
   position: absolute;
@@ -94,12 +188,12 @@
   bottom: 0;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 2rem 0.75rem 0.75rem;
-  background: linear-gradient(to top, rgba(14, 14, 18, 0.75), transparent);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #fff;
+  gap: 0.6rem;
+  padding: 2.5rem 0.9rem 0.9rem;
+  background: linear-gradient(to top, rgba(29, 29, 32, 0.85), transparent);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--clr-cream);
 }
 
 .tilePlay {
@@ -108,35 +202,33 @@
   flex-shrink: 0;
   width: 1.9rem;
   height: 1.9rem;
+  border: 1.5px solid var(--clr-gold);
   border-radius: 50%;
-  background: var(--clr-accent);
-  font-size: 0.6rem;
+  font-size: 0.55rem;
   padding-left: 2px;
-  transition: transform 0.2s;
+  color: var(--clr-gold);
+  transition: transform 0.3s var(--ease-out), background 0.3s, color 0.3s;
 }
-.tile:hover .tilePlay { transform: scale(1.12); }
+.tile:hover .tilePlay { transform: scale(1.12); background: var(--clr-gold); color: var(--clr-on-accent); }
 
 @media (max-width: 1024px) {
-  /* Horizontal swipe row instead of a cramped grid */
-  .reel {
+  .picks {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 0.5rem;
-    margin-inline: -2rem;
-    padding-inline: 2rem;
-    scroll-padding-inline: 2rem; /* snap to the gutter, not the screen edge */
+    margin-inline: -2.5rem;
+    padding-inline: 2.5rem;
+    scroll-padding-inline: 2.5rem;
     scrollbar-width: none;
   }
-  .reel::-webkit-scrollbar { display: none; }
-  .reel li { flex: 0 0 clamp(150px, 38vw, 220px); scroll-snap-align: start; }
+  .picks::-webkit-scrollbar { display: none; }
+  .picks li { flex: 0 0 clamp(150px, 38vw, 220px); scroll-snap-align: start; }
 }
 
-@media (max-width: 480px) {
-  .reel { margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
-  .actions > * { flex: 1 1 auto; }
+@media (max-width: 768px) {
+  .picks { margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim { opacity: 1; animation: none; }
+  .animItem { opacity: 1; animation: none; }
 }

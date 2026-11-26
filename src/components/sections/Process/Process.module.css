@@ -1,65 +1,61 @@
 .process { background: var(--clr-bg); }
 
-.header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 2rem;
-  margin-bottom: var(--space-lg);
+.header { margin-bottom: var(--space-lg); }
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
+.title em { font-style: italic; color: var(--clr-gold); }
 
 .steps {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1rem;
-  counter-reset: step;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--clr-border);
+  margin-left: 1rem;
 }
 
 .step {
-  position: relative;
-  padding: 1.75rem 1.5rem;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  background: var(--clr-surface);
-}
-
-.num {
   display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  margin-bottom: 1.25rem;
-  border-radius: 50%;
-  background: var(--clr-accent);
+  grid-template-columns: 80px 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding: 2.5rem 2.5rem 2.5rem 0;
+  transition: background 0.3s;
+}
+.step:hover { background: rgba(201, 164, 100, 0.02); }
+
+.stepNum {
   font-family: var(--font-display);
-  font-weight: 700;
-  color: #fff;
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--clr-gold);
+  opacity: 0.4;
+  line-height: 1;
+  text-align: right;
+  padding-right: 1.5rem;
+  position: relative;
+  left: -1px;
 }
 
-.stepTitle {
-  font-size: 1.15rem;
+.stepContent h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
   margin-bottom: 0.5rem;
 }
 
-.stepText {
-  font-size: 0.95rem;
-  color: var(--clr-text-2);
+.stepContent p {
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  line-height: 1.8;
+  max-width: 600px;
 }
 
-@media (max-width: 1100px) {
-  .steps { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 1024px) {
-  .header { grid-template-columns: 1fr; gap: 0; }
-}
-
-@media (max-width: 760px) {
-  .steps { grid-template-columns: 1fr; }
-  .step {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 1rem;
-  }
-  .num { grid-row: span 2; margin-bottom: 0; }
+@media (max-width: 768px) {
+  .step { grid-template-columns: 50px 1fr; }
 }

@@ -1,46 +1,49 @@
 /* ═══════════════════════════════════════════════════════════════
    EVIO PRODUCTION — Global Styles
-   Scope: design tokens, reset, shared utilities
+   Scope: CSS variables, reset, shared animations, utility classes
    Component styles live in *.module.css files
 ═══════════════════════════════════════════════════════════════ */
 
-/* ── TOKENS ────────────────────────────────────────────────── */
+/* ── VARIABLES ─────────────────────────────────────────────── */
 :root {
-  /* Surfaces — anthracite, lighter for cards */
-  --clr-bg:        #1c1c22;
-  --clr-bg-alt:    #212129;
-  --clr-surface:   #282830;
-  --clr-surface-2: #32323c;
+  /* Anthracite grey instead of pure black (colleague feedback) */
+  --clr-bg:       #1d1d20;
+  --clr-bg-2:     #222226;
+  --clr-bg-3:     #29292e;
+  --clr-gold:     #c9a464;
+  --clr-gold-dim: #8a6f40;
+  --clr-cream:    #f5f0e8;
+  --clr-muted:    #8f8981; /* a little lighter than before so it stays readable on grey */
+  --clr-border:   rgba(201, 164, 100, 0.15);
 
-  /* EVIO purple (from the logo) */
-  --clr-accent:       #6a4bf0; /* fills: buttons, highlights (white text on top) */
-  --clr-accent-hover: #7d61ff;
-  --clr-accent-text:  #ac9bff; /* accent used as text on dark surfaces */
-  --clr-accent-deep:  #4a30a8; /* logo base tone */
-  --clr-accent-soft:  rgba(106, 75, 240, 0.14);
+  /* Aliases used by the newer components (projects, results, video windows) */
+  --clr-bg-alt:       var(--clr-bg-2);
+  --clr-surface:      var(--clr-bg-3);
+  --clr-surface-2:    #313136;
+  --clr-accent:       var(--clr-gold);
+  --clr-accent-hover: var(--clr-cream);
+  --clr-accent-text:  var(--clr-gold);
+  --clr-accent-soft:  rgba(201, 164, 100, 0.1);
+  --clr-on-accent:    #141414;
+  --clr-text:         var(--clr-cream);
+  --clr-text-2:       rgba(245, 240, 232, 0.75);
+  --clr-text-3:       var(--clr-muted);
+  --clr-border-hover: rgba(201, 164, 100, 0.45);
+  --radius-sm: 0;
+  --radius:    0;
+  --radius-lg: 0;
 
-  /* Text */
-  --clr-text:   #f4f4f7;
-  --clr-text-2: #c2c2cf; /* secondary text — still readable on dark */
-  --clr-text-3: #8e8e9c; /* small meta text */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gold: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --clr-border:       rgba(255, 255, 255, 0.09);
-  --clr-border-hover: rgba(172, 155, 255, 0.45);
-
-  --radius-sm: 8px;
-  --radius:    14px;
-  --radius-lg: 20px;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --max-width: 1240px;
+  --max-width: 1280px;
   --nav-h:     80px;
 
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 3.5rem;
-  --space-xl: 6.5rem;
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  7rem;
 }
 
 /* ── RESET ──────────────────────────────────────────────────── */
@@ -59,11 +62,12 @@ html {
 
 body {
   background-color: var(--clr-bg);
-  color: var(--clr-text);
-  font-family: var(--font-body, system-ui, sans-serif);
+  color: var(--clr-cream);
+  font-family: var(--font-body, sans-serif);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-x: hidden;
+  cursor: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -79,29 +83,39 @@ a {
   text-decoration: none;
 }
 
-ul,
-ol {
+ul {
   list-style: none;
 }
 
 button {
-  cursor: pointer;
+  cursor: none;
   border: none;
   background: none;
-  color: inherit;
-  font: inherit;
+  font-family: inherit;
 }
 
-:focus-visible {
-  outline: 2px solid var(--clr-accent-text);
-  outline-offset: 3px;
+/* ── KEYFRAMES ──────────────────────────────────────────────── */
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2%, -1%); }
+  50%  { transform: translate(1%, 2%); }
+  75%  { transform: translate(-1%, 1%); }
+  100% { transform: translate(2%, -2%); }
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display, var(--font-body));
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+@keyframes reel-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.2); }
 }
 
 /* ── SHARED UTILITIES ───────────────────────────────────────── */
@@ -120,17 +134,37 @@ section[id] {
   padding-block: var(--space-xl);
 }
 
-/* Section heading block shared by every section */
-.sectionTitle {
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  max-width: 18ch;
+ol { list-style: none; }
+
+button { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--clr-gold);
+  outline-offset: 3px;
 }
 
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+
+/* Section heading shared by the newer sections — same look as the original titles */
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.sectionTitle em { font-style: italic; color: var(--clr-gold); }
+
 .sectionIntro {
-  max-width: 620px;
-  margin-top: 1.25rem;
-  font-size: 1.075rem;
-  color: var(--clr-text-2);
+  max-width: 640px;
+  margin-top: 1.75rem;
+  font-size: 1.05rem;
+  color: rgba(245, 240, 232, 0.75);
+  line-height: 1.8;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -144,7 +178,15 @@ section[id] {
 /* ── MOBILE OVERRIDES ───────────────────────────────────────── */
 @media (max-width: 768px) {
   :root {
-    --space-xl: 4.5rem;
+    --space-xl: 4rem;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  button {
+    cursor: pointer;
   }
 }
 
