@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { dictionaries, homePath, LANGS, portfolioPath, type Lang } from '@/lib/data';
 import styles from './Nav.module.css';
 
-const SECTION_IDS = ['hero', 'about', 'services', 'work', 'process', 'contact'];
+const SECTION_IDS = ['hero', 'services', 'work', 'results', 'about', 'process', 'contact'];
 
 /** The section currently under the top third of the viewport. */
 function currentSectionId(): string | null {
@@ -61,9 +61,9 @@ export default function Nav({ lang }: { lang: Lang }) {
   // Section links point at the home page so they also work from the portfolio page.
   const home = homePath[lang];
   const links = [
-    { href: `${home}#about`, label: t.about },
     { href: `${home}#services`, label: t.services },
     { href: portfolioPath[lang], label: t.work, current: onPortfolio },
+    { href: `${home}#about`, label: t.about },
     { href: `${home}#process`, label: t.process },
   ];
 

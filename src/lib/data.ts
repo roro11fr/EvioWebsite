@@ -10,203 +10,396 @@ export const LANGS: Lang[] = ['ro', 'en'];
 /** Home path for each language. */
 export const homePath: Record<Lang, string> = { ro: '/', en: '/en' };
 
-/** Full portfolio page for each language. */
+/** Full projects page for each language. */
 export const portfolioPath: Record<Lang, string> = { ro: '/portofoliu', en: '/en/portfolio' };
 
-/** How many projects the home page shows before the "view full portfolio" button. */
+/** How many collaborations the home page shows before the "all projects" button. */
 export const FEATURED_COUNT = 6;
 
-// ── SHARED (language-neutral) ───────────────────────────────
-
+// ── CONTACT DETAILS ─────────────────────────────────────────
+// Leave a value empty to hide it on the site.
 export const INSTAGRAM_URL = 'https://www.instagram.com/evioproduction/';
+export const CONTACT_EMAIL: string = ''; // e.g. 'contact@evioproduction.ro'
+export const CONTACT_PHONE: string = ''; // business phone in international format, e.g. '+40712345678'
+/** When true, the phone number also opens a WhatsApp chat. */
+export const PHONE_HAS_WHATSAPP = true;
 
-/** Service keys — shared by the Services grid, the marquee and the contact form. */
-export type ServiceKey = 'brand-films' | 'social' | 'ads' | 'events' | 'motion' | 'campaigns';
+// ── SERVICES ────────────────────────────────────────────────
+/** Service keys — shared by the Services grid, the project cards and the contact form. */
+export type ServiceKey = 'strategy' | 'production' | 'social' | 'ads' | 'design' | 'web';
 
-export const SERVICE_KEYS: ServiceKey[] = ['brand-films', 'social', 'ads', 'events', 'motion', 'campaigns'];
+export const SERVICE_KEYS: ServiceKey[] = ['strategy', 'production', 'social', 'ads', 'design', 'web'];
 
-export const serviceIcons: Record<ServiceKey, string> = {
-  'brand-films': '▶',
-  social: '◈',
-  ads: '◉',
-  events: '◈',
-  motion: '◇',
-  campaigns: '▣',
-};
+// ── VIDEO SELECTION (hero) ──────────────────────────────────
+// Short selection of work shown right under the main message.
+// `poster` lives in /public/portfolio (see tools/make_portfolio_posters.mjs).
+export interface ReelItem {
+  client: string;
+  id: string;
+  vertical: boolean;
+  poster: string;
+}
 
-// ── PORTFOLIO ───────────────────────────────────────────────
-// Client names stay the same in both languages.
-// `embed`: a YouTube playlist (`list`) or a single video (`video`).
-// `thumb`: a video ID used for the card image (first clip of the playlist).
-// `poster`: optional custom cover image in /public/portfolio (e.g. 'zada.jpg').
-//           When set it replaces the YouTube thumbnail — use it for any card
-//           whose automatic YouTube preview doesn't look good.
-// `vertical`: the material is in vertical (9:16) format (judged by the first clip).
+export const reel: ReelItem[] = [
+  { client: 'Hanul Bucovinei', id: 'spvpbEa536A', vertical: true, poster: 'hanul-bucovinei.jpg' },
+  { client: 'JADENT', id: 'R9DB37DXxxg', vertical: true, poster: 'jadent.jpg' },
+  { client: 'Expert Music', id: 'VGEnpmKRWsM', vertical: false, poster: 'expert-music.jpg' },
+  { client: 'ZONE47', id: 'W7z6kSn5rIM', vertical: true, poster: 'zone47.jpg' },
+  { client: 'ZENMAN', id: 'X_aTIkxN7JU', vertical: false, poster: 'zenman.jpg' },
+  { client: 'Fereastra ADF', id: 'iWudmyXWmb8', vertical: true, poster: 'fereastra-adf.jpg' },
+];
+
+// ── CLIENTS & PROJECTS ──────────────────────────────────────
+// Order = order on the site; the first FEATURED_COUNT appear on the home page.
+//
+// `logo`:      client logo in /public/clients (SVG or transparent PNG). Until it is
+//              added, the card shows the client name as text.
+// `services`:  what EVIO delivered — only list what was actually done.
+// `format`:    short description of the material.
+// `materials`: 2–4 representative YouTube videos (vertical = 9:16 Short).
+// `need`, `did`: what the client needed / what EVIO did (collaboration window).
+// `caseStudy`: results — shown in the Results section (order: CASE_STUDY_ORDER) and
+//              in the collaboration window. Numbers must come from account data or
+//              reports, with the period stated; say when paid promotion is included.
+// `testimonial`: a real recommendation (name, role) — shown once it exists.
+
+export interface Material {
+  id: string;
+  vertical: boolean;
+}
+
+export interface Testimonial {
+  quote: Record<Lang, string>;
+  name: string;
+  role: Record<Lang, string>;
+}
+
+export interface Metric {
+  value: string;
+  label: Record<Lang, string>;
+}
+
+export interface CaseStudy {
+  /** Main figure on the results card. */
+  headline: Metric;
+  /** 2–3 supporting results. */
+  metrics: Metric[];
+  period: Record<Lang, string>;
+  /** Screenshots in /public/case-studies. */
+  screenshots: { src: string; alt: Record<Lang, string> }[];
+}
 
 export interface Client {
+  slug: string;
   name: string;
+  logo?: string;
   url: string;
-  embed: { list: string } | { video: string };
-  thumb: string;
-  poster?: string;
-  vertical?: boolean;
+  services: ServiceKey[];
+  format: Record<Lang, string>;
+  materials: Material[];
+  need?: Record<Lang, string>;
+  did?: Record<Lang, string>;
+  caseStudy?: CaseStudy;
+  testimonial?: Testimonial;
 }
+
+const REELS = { ro: 'Reels', en: 'Reels' };
+
+/** Order of the case studies in the Results section. */
+export const CASE_STUDY_ORDER = ['zada', 'jadent', 'zone47', 'casa-meseriasilor'];
 
 export const clients: Client[] = [
   {
-    name: 'ZADA',
-    url: 'https://www.youtube.com/playlist?list=PLYAkMcWaoYb4',
-    embed: { list: 'PLYAkMcWaoYb4' },
-    thumb: 'PVnhIJ2rRMY',
-    poster: 'zada.jpg',
-    vertical: true,
-  },
-  {
-    name: 'RK-MED',
-    url: 'https://www.youtube.com/playlist?list=PLGFqs1U5W7IM',
-    embed: { list: 'PLGFqs1U5W7IM' },
-    thumb: 'qUq3zmZ9t5Q',
-    poster: 'rk-med.jpg',
-    vertical: true,
-  },
-  {
+    slug: 'jadent',
     name: 'JADENT',
     url: 'https://www.youtube.com/@jadentdentalclinic2291/shorts',
-    // Shorts playlist of the JADENT channel (UUSH + channel ID).
-    embed: { list: 'UUSHGSjn7aSZ1wMEBHyZ5uNOxQ' },
-    thumb: '3RQDkO-u4Qc',
-    poster: 'jadent.jpg',
-    vertical: true,
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'R9DB37DXxxg', vertical: true },
+      { id: '3RQDkO-u4Qc', vertical: true },
+      { id: '8nhEWlbt3HQ', vertical: true },
+      { id: '7l1PR-OCucY', vertical: true },
+    ],
+    need: {
+      ro: 'Explicarea serviciilor clinicii și consolidarea încrederii prin conținut video.',
+      en: 'Explaining the clinic’s services and building trust through video content.',
+    },
+    did: {
+      ro: 'În perioada colaborării cu EVIO, vizualizările organice au crescut pe ambele platforme, în timp ce vizualizările din reclame au scăzut. Contribuția EVIO a vizat conținutul; reclamele nu au fost administrate de noi.',
+      en: 'During the collaboration with EVIO, organic views grew on both platforms while views from ads went down. EVIO’s contribution was the content; the ads were not managed by us.',
+    },
+    caseStudy: {
+      headline: {
+        value: '+21,7%',
+        label: { ro: 'vizualizări organice pe Instagram', en: 'organic views on Instagram' },
+      },
+      metrics: [
+        { value: '112.842', label: { ro: 'vizualizări organice pe Instagram', en: 'organic views on Instagram' } },
+        { value: '116.406', label: { ro: 'vizualizări organice pe Facebook (+20,5%)', en: 'organic views on Facebook (+20.5%)' } },
+      ],
+      period: { ro: '1 septembrie – 10 noiembrie 2026', en: '1 September – 10 November 2026' },
+      screenshots: [
+        { src: 'jadent-instagram.webp', alt: { ro: 'Statistici Instagram JADENT', en: 'JADENT Instagram insights' } },
+      ],
+    },
   },
   {
-    name: 'Casa Meseriașilor',
-    url: 'https://www.youtube.com/playlist?list=PLKHIP7sj5TNc',
-    embed: { list: 'PLKHIP7sj5TNc' },
-    thumb: 'eS3bSBPvprg',
-    poster: 'casa-meseriasilor.jpg',
-    vertical: true,
+    slug: 'zada',
+    name: 'ZADA',
+    url: 'https://www.youtube.com/playlist?list=PLYAkMcWaoYb4',
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'PVnhIJ2rRMY', vertical: true },
+      { id: '5uR3sensucA', vertical: true },
+      { id: 'g2Tv7-2FxTg', vertical: true },
+      { id: 'pqcpOCKayAI', vertical: true },
+    ],
+    need: {
+      ro: 'Prezentarea produselor, a procesului de producție și a identității ZADA.',
+      en: 'Showcasing ZADA’s products, production process, and identity.',
+    },
+    did: {
+      ro: 'Cu aproximativ 5–6 clipuri pe lună, am construit o comunicare video despre produsele și povestea ZADA. Conturile au înregistrat peste 440.000 de vizualizări organice cumulate, fără vizualizări din reclame în perioada analizată.',
+      en: 'With around 5–6 videos a month, we built video communication around ZADA’s products and story. The accounts recorded more than 440,000 combined organic views, with no views from ads in the period analysed.',
+    },
+    caseStudy: {
+      headline: {
+        value: '440.000+',
+        label: { ro: 'vizualizări organice cumulate, fără reclame', en: 'combined organic views, no ads' },
+      },
+      metrics: [
+        { value: '422.712', label: { ro: 'vizualizări organice pe Facebook', en: 'organic views on Facebook' } },
+        { value: '17.519', label: { ro: 'vizualizări organice pe Instagram', en: 'organic views on Instagram' } },
+        { value: '10.402', label: { ro: 'interacțiuni pe Facebook', en: 'interactions on Facebook' } },
+      ],
+      period: { ro: '1 ianuarie – 11 noiembrie 2026', en: '1 January – 11 November 2026' },
+      screenshots: [
+        { src: 'zada-facebook.webp', alt: { ro: 'Statistici Facebook ZADA', en: 'ZADA Facebook insights' } },
+        { src: 'zada-instagram.webp', alt: { ro: 'Statistici Instagram ZADA', en: 'ZADA Instagram insights' } },
+      ],
+    },
   },
   {
-    name: 'Fereastra ADF',
-    url: 'https://www.youtube.com/playlist?list=PLBvZTh2AhiAY',
-    embed: { list: 'PLBvZTh2AhiAY' },
-    thumb: 'nWXbpoCfx1k',
-    poster: 'fereastra-adf.jpg',
-    vertical: true,
-  },
-  {
-    name: 'Zone47',
-    url: 'https://www.youtube.com/playlist?list=PLF5KMB8TmPUo',
-    embed: { list: 'PLF5KMB8TmPUo' },
-    thumb: 'xp4-Ng5hfkc',
-    poster: 'zone47.jpg',
-    vertical: true,
-  },
-  {
-    name: 'Hanul Bucovinei',
-    url: 'https://www.youtube.com/playlist?list=PLKK5slaX8n3w',
-    embed: { list: 'PLKK5slaX8n3w' },
-    thumb: '7urut_ZZPik',
-    poster: 'hanul-bucovinei.jpg',
-    vertical: true,
-  },
-  {
-    name: 'Expert Music',
-    url: 'https://youtu.be/VGEnpmKRWsM',
-    embed: { video: 'VGEnpmKRWsM' },
-    thumb: 'VGEnpmKRWsM',
-    poster: 'expert-music.jpg',
-  },
-  {
-    name: 'Peak Gaming',
-    url: 'https://youtube.com/shorts/vsulGYjX-vQ',
-    embed: { video: 'vsulGYjX-vQ' },
-    thumb: 'vsulGYjX-vQ',
-    poster: 'peak-gaming.jpg',
-    vertical: true,
-  },
-  {
-    name: 'Blues Festival',
-    url: 'https://www.youtube.com/playlist?list=PLeUA_inRrAms',
-    embed: { list: 'PLeUA_inRrAms' },
-    thumb: 'niu-qh6K8bQ',
-    poster: 'blues-festival.jpg',
-    vertical: true,
-  },
-  {
-    name: 'Imobiliare Optimizate – 8imo',
-    url: 'https://www.youtube.com/playlist?list=PLIrbpSfV7Lh8',
-    embed: { list: 'PLIrbpSfV7Lh8' },
-    thumb: 'D9QgwAaLWCA',
-    poster: '8imo.jpg',
-    vertical: true,
-  },
-  {
+    slug: 'zenman',
     name: 'ZENMAN',
     url: 'https://www.youtube.com/playlist?list=PLUb3bqmuKu4A',
-    embed: { list: 'PLUb3bqmuKu4A' },
-    thumb: 'X_aTIkxN7JU',
-    poster: 'zenman.jpg',
+    services: ['production'],
+    format: { ro: 'Film de prezentare și reels', en: 'Brand film and reels' },
+    materials: [
+      { id: 'X_aTIkxN7JU', vertical: false },
+      { id: 'fz8_ziBmuHU', vertical: true },
+      { id: 'GAs117kVIrw', vertical: true },
+      { id: 'NlvA-d9DPYI', vertical: true },
+    ],
   },
   {
-    name: 'BUSYMAN',
-    url: 'https://www.youtube.com/playlist?list=PLDJ70bGNlrcg',
-    embed: { list: 'PLDJ70bGNlrcg' },
-    thumb: 'NtttFE48nUY',
-    poster: 'busyman.jpg',
+    slug: 'fereastra-adf',
+    name: 'Fereastra ADF',
+    url: 'https://www.youtube.com/playlist?list=PLBvZTh2AhiAY',
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'iWudmyXWmb8', vertical: true },
+      { id: 'nWXbpoCfx1k', vertical: true },
+      { id: 't4NOOzT0SjQ', vertical: true },
+      { id: 'tMjf9grpPkk', vertical: true },
+    ],
   },
   {
+    slug: 'zone47',
+    name: 'ZONE47',
+    url: 'https://www.youtube.com/playlist?list=PLF5KMB8TmPUo',
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'W7z6kSn5rIM', vertical: true },
+      { id: 'LGug0j5vl1g', vertical: true },
+      { id: 'xp4-Ng5hfkc', vertical: true },
+    ],
+    need: {
+      ro: 'Promovarea patinoarului și menținerea interesului publicului pe durata sezonului.',
+      en: 'Promoting the ice rink and keeping people interested throughout the season.',
+    },
+    did: {
+      ro: 'Am creat conținut pentru promovarea activităților ZONE47, cu accent pe distribuirea organică. În perioada analizată, conturile au înregistrat peste un milion de vizualizări organice pe Facebook și Instagram.',
+      en: 'We created content promoting ZONE47’s activities, with a focus on organic reach. In the period analysed, the accounts recorded more than one million organic views on Facebook and Instagram.',
+    },
+    caseStudy: {
+      headline: {
+        value: '1.084.296',
+        label: { ro: 'vizualizări organice pe Facebook și Instagram', en: 'organic views on Facebook and Instagram' },
+      },
+      metrics: [
+        { value: '+510,8%', label: { ro: 'vizualizări organice pe Instagram', en: 'organic views on Instagram' } },
+        { value: '18.954', label: { ro: 'interacțiuni pe Instagram', en: 'interactions on Instagram' } },
+      ],
+      period: { ro: '1 ianuarie – 31 martie 2026', en: '1 January – 31 March 2026' },
+      screenshots: [
+        { src: 'zone47-instagram.webp', alt: { ro: 'Statistici Instagram ZONE47', en: 'ZONE47 Instagram insights' } },
+        { src: 'zone47-facebook.webp', alt: { ro: 'Statistici Facebook ZONE47', en: 'ZONE47 Facebook insights' } },
+      ],
+    },
+  },
+  {
+    slug: 'hanul-bucovinei',
+    name: 'Hanul Bucovinei',
+    url: 'https://www.youtube.com/playlist?list=PLKK5slaX8n3w',
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'spvpbEa536A', vertical: true },
+      { id: 'ic8RyO8dUKc', vertical: true },
+    ],
+  },
+  {
+    slug: 'rk-med',
+    name: 'RK-MED',
+    url: 'https://www.youtube.com/playlist?list=PLGFqs1U5W7IM',
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'BjNiM8vFm7U', vertical: true },
+      { id: 'qUq3zmZ9t5Q', vertical: true },
+      { id: 'vq4D-7oK054', vertical: true },
+      { id: 'GVtMubmWnJ8', vertical: true },
+    ],
+  },
+  {
+    slug: 'expert-music',
+    name: 'Expert Music',
+    url: 'https://youtu.be/VGEnpmKRWsM',
+    services: ['production'],
+    format: { ro: 'Video de prezentare', en: 'Presentation video' },
+    materials: [{ id: 'VGEnpmKRWsM', vertical: false }],
+  },
+  {
+    slug: '8imo',
+    name: 'Imobiliare Optimizate – 8imo',
+    url: 'https://www.youtube.com/playlist?list=PLIrbpSfV7Lh8',
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: 'jsYAUST34N4', vertical: true },
+      { id: 'D9QgwAaLWCA', vertical: true },
+      { id: 'EKfApL8pkF4', vertical: true },
+      { id: 'dKLCBHfrbds', vertical: true },
+    ],
+  },
+  {
+    slug: 'peak-gaming',
+    name: 'Peak Gaming',
+    url: 'https://youtube.com/shorts/vsulGYjX-vQ',
+    services: ['production'],
+    format: { ro: 'Reel', en: 'Reel' },
+    materials: [{ id: 'vsulGYjX-vQ', vertical: true }],
+  },
+  {
+    slug: 'blues-festival',
+    name: 'Blues Festival',
+    url: 'https://www.youtube.com/playlist?list=PLeUA_inRrAms',
+    services: ['production'],
+    format: { ro: 'Reels de eveniment', en: 'Event reels' },
+    materials: [
+      { id: '9FpXBBDzI4c', vertical: true },
+      { id: 'niu-qh6K8bQ', vertical: true },
+      { id: 'fpTaGXMCfMs', vertical: true },
+    ],
+  },
+  {
+    slug: 'dar-daune',
     name: 'DAR DAUNE',
     url: 'https://www.youtube.com/playlist?list=PLERUHVkNATy4',
-    embed: { list: 'PLERUHVkNATy4' },
-    thumb: 'uF5f_sWRPLA',
-    poster: 'dar-daune.jpg',
-    vertical: true,
+    services: ['production'],
+    format: REELS,
+    materials: [
+      { id: '9TPXHM4UPSI', vertical: true },
+      { id: 'uF5f_sWRPLA', vertical: true },
+      { id: '2dDH4edWbwc', vertical: true },
+    ],
   },
   {
+    slug: 'busyman',
+    name: 'BUSYMAN',
+    url: 'https://www.youtube.com/playlist?list=PLDJ70bGNlrcg',
+    services: ['production'],
+    format: { ro: 'Video de produs', en: 'Product videos' },
+    materials: [
+      { id: 'luIpEvM3-Qk', vertical: false },
+      { id: 'NtttFE48nUY', vertical: false },
+      { id: '9EQjEPTGWDM', vertical: false },
+      { id: 'L-7fHcF-cZg', vertical: false },
+    ],
+  },
+  {
+    slug: 'hotel-continental',
     name: 'Hotel Continental',
     url: 'https://youtube.com/shorts/vcOPNYaNENg',
-    embed: { video: 'vcOPNYaNENg' },
-    thumb: 'vcOPNYaNENg',
-    poster: 'hotel-continental.jpg',
-    vertical: true,
+    services: ['production'],
+    format: { ro: 'Reel', en: 'Reel' },
+    materials: [{ id: 'vcOPNYaNENg', vertical: true }],
+  },
+  {
+    slug: 'casa-meseriasilor',
+    name: 'Casa Meseriașilor',
+    url: 'https://www.youtube.com/playlist?list=PLKHIP7sj5TNc',
+    services: ['production', 'ads'],
+    format: REELS,
+    materials: [
+      { id: 'eS3bSBPvprg', vertical: true },
+      { id: 'yTvg4nNyiIY', vertical: true },
+      { id: '7bo0-O0SdCE', vertical: true },
+    ],
+    need: {
+      ro: 'Creșterea notorietății platformei în rândul clienților și al meseriașilor.',
+      en: 'Building awareness of the platform among customers and tradespeople.',
+    },
+    did: {
+      ro: 'Am combinat producția de conținut cu administrarea campaniilor publicitare pentru a crește vizibilitatea platformei Casa Meseriașilor.',
+      en: 'We combined content production with ad campaign management to grow the visibility of the Casa Meseriașilor platform.',
+    },
+    caseStudy: {
+      headline: {
+        value: '410.725',
+        label: { ro: 'vizualizări pe Facebook și Instagram', en: 'views on Facebook and Instagram' },
+      },
+      metrics: [
+        { value: '43.054', label: { ro: 'vizualizări organice', en: 'organic views' } },
+        { value: '367.671', label: { ro: 'vizualizări din reclame', en: 'views from ads' } },
+      ],
+      period: { ro: '15 iunie – 31 august 2026', en: '15 June – 31 August 2026' },
+      screenshots: [
+        { src: 'casa-meseriasilor-facebook.webp', alt: { ro: 'Statistici Facebook Casa Meseriașilor', en: 'Casa Meseriașilor Facebook insights' } },
+        { src: 'casa-meseriasilor-instagram.webp', alt: { ro: 'Statistici Instagram Casa Meseriașilor', en: 'Casa Meseriașilor Instagram insights' } },
+      ],
+    },
   },
 ];
 
-// ── TESTIMONIALS ────────────────────────────────────────────
-// The section stays hidden until real client testimonials are added here.
-export interface Testimonial {
-  name: string;
-  role: Record<Lang, string>;
-  company: string;
-  quote: Record<Lang, string>;
-}
+// ── DICTIONARIES ────────────────────────────────────────────
 
-export const testimonials: Testimonial[] = [];
-
-// ── LOCALIZED TEXT ──────────────────────────────────────────
-
-export interface ServiceText {
-  title: string;
-  description: string;
-}
-
-export interface Step {
-  title: string;
-  description: string;
-}
-
-export interface Pillar {
+interface Pillar {
   title: string;
   text: string;
+}
+
+interface Step {
+  title: string;
+  description: string;
+}
+
+interface ServiceText {
+  title: string;
+  description: string;
 }
 
 export interface Dictionary {
   meta: { title: string; description: string };
   nav: {
-    about: string;
     services: string;
     work: string;
+    about: string;
     process: string;
     cta: string;
     toggle: string;
@@ -215,58 +408,66 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
-    titleLine: string;
-    titleItalic: string;
+    title: string;
     sub: string;
     primary: string;
     secondary: string;
-    scroll: string;
-    reel: string[];
-  };
-  about: {
-    label: string;
-    titleLine: string;
-    titleItalic: string;
-    body: string[];
-    button: string;
-    pillars: Pillar[];
-    /** Alternative to the pillars — use only after the numbers are confirmed. */
-    stats: { number: string; label: string }[];
+    reelLabel: string;
+    play: string;
   };
   services: {
     label: string;
-    titleLine: string;
-    titleItalic: string;
+    title: string;
     intro: string;
     items: Record<ServiceKey, ServiceText>;
     cta: string;
   };
   work: {
     label: string;
-    titleLine: string;
-    titleItalic: string;
+    title: string;
     intro: string;
     cardButton: string;
-    playlistLink: string;
-    logosLabel: string;
-    close: string;
     viewAll: string;
     backHome: string;
     pageTitle: string;
     pageDescription: string;
+    need: string;
+    did: string;
+    materials: string;
+    result: string;
+    period: string;
+    screenshots: string;
+    playlistLink: string;
+    play: string;
+    close: string;
+  };
+  results: {
+    label: string;
+    title: string;
+    intro: string;
+    cardButton: string;
+    note: string;
+  };
+  about: {
+    label: string;
+    title: string;
+    body: string[];
+    pillars: Pillar[];
+    button: string;
   };
   process: {
     label: string;
-    titleLine: string;
-    titleItalic: string;
+    title: string;
+    intro: string;
     steps: Step[];
   };
-  testimonials: { label: string; title: string };
   contact: {
     label: string;
-    titleLine: string;
-    titleItalic: string;
+    title: string;
     intro: string;
+    emailLabel: string;
+    phoneLabel: string;
+    whatsappLabel: string;
     fields: {
       name: string;
       email: string;
@@ -296,159 +497,162 @@ export interface Dictionary {
 
 const ro: Dictionary = {
   meta: {
-    title: 'EVIO Production | Producție video și marketing digital',
+    title: 'EVIO Production | Agenție de marketing și producție video',
     description:
-      'Producție video, conținut pentru rețelele sociale și campanii de marketing pentru branduri care vor să fie văzute și ținute minte.',
+      'Strategie de comunicare, conținut video și foto, administrare social media și campanii publicitare pentru afacerea ta.',
   },
   nav: {
-    about: 'Despre noi',
     services: 'Servicii',
     work: 'Portofoliu',
+    about: 'Despre noi',
     process: 'Cum lucrăm',
-    cta: 'Hai să vorbim',
+    cta: 'Discută cu noi',
     toggle: 'Deschide meniul',
     toggleClose: 'Închide meniul',
     langLabel: 'Limba site-ului',
   },
   hero: {
-    eyebrow: 'Agenție de producție video și marketing',
-    titleLine: 'Facem brandurile',
-    titleItalic: 'memorabile.',
-    sub: 'Producție video cinematică și campanii de marketing create pentru ca brandul tău să fie văzut, simțit și ținut minte.',
+    eyebrow: 'Agenție de marketing · Producție video',
+    title: 'Marketing și conținut pentru afacerea ta.',
+    sub: 'Creăm conținut video și foto, administrăm comunicarea pe social media și gestionăm campanii de promovare, pornind de la obiectivele afacerii tale.',
     primary: 'Vezi proiectele',
-    secondary: 'Hai să vorbim',
-    scroll: 'Descoperă mai mult',
-    reel: ['PRODUCȚIE', 'MARKETING', 'POVEȘTI', 'CINEMATIC', 'BRAND', 'CONȚINUT'],
+    secondary: 'Discută cu noi',
+    reelLabel: 'Din lucrările recente',
+    play: 'Redă clipul',
+  },
+  services: {
+    label: 'Servicii',
+    title: 'Cum te putem ajuta',
+    intro:
+      'Putem prelua toată comunicarea afacerii tale sau doar partea de care ai nevoie acum. Fiecare colaborare pornește de la obiectivele tale.',
+    items: {
+      strategy: {
+        title: 'Strategie și comunicare',
+        description:
+          'Stabilim împreună obiectivele, publicul și mesajele, apoi le transformăm într-un plan de comunicare pe care îl urmărim lună de lună.',
+      },
+      production: {
+        title: 'Producție video și foto',
+        description:
+          'Reels, prezentări de firmă, produse, evenimente și reclame. Ne ocupăm de concept, filmare, fotografie și montaj.',
+      },
+      social: {
+        title: 'Administrare social media',
+        description:
+          'Planificăm postările, scriem textele, publicăm și gestionăm conturile, astfel încât prezența ta online să rămână constantă.',
+      },
+      ads: {
+        title: 'Campanii publicitare',
+        description:
+          'Configurăm și administrăm campaniile plătite, testăm variante de mesaj și material și îți raportăm clar ce au adus.',
+      },
+      design: {
+        title: 'Design grafic',
+        description:
+          'Materiale pentru comunicarea online și offline: postări, bannere, afișe, flyere și alte elemente de identitate vizuală.',
+      },
+      web: {
+        title: 'Website-uri',
+        description:
+          'Site-uri de prezentare și pagini dedicate campaniilor, ușor de parcurs pe telefon și legate de restul comunicării tale.',
+      },
+    },
+    cta: 'Discută cu noi despre afacerea ta',
+  },
+  work: {
+    label: 'Proiecte',
+    title: 'Clienți și proiecte',
+    intro:
+      'Câteva dintre afacerile cu care lucrăm. Deschide o colaborare ca să vezi ce am realizat și o parte din materiale.',
+    cardButton: 'Vezi colaborarea',
+    viewAll: 'Vezi toate proiectele',
+    backHome: 'Înapoi la pagina principală',
+    pageTitle: 'Clienți și proiecte | EVIO Production',
+    pageDescription:
+      'Afacerile cu care lucrează EVIO Production și materialele realizate pentru ele: conținut video și foto, social media și campanii.',
+    need: 'Ce avea nevoie clientul',
+    did: 'Ce a făcut EVIO',
+    materials: 'Materiale',
+    result: 'Rezultate',
+    period: 'Perioadă',
+    screenshots: 'Capturi din Meta Business Suite',
+    playlistLink: 'Vezi selecția completă pe YouTube',
+    play: 'Redă',
+    close: 'Închide',
+  },
+  results: {
+    label: 'Rezultate',
+    title: 'Rezultate din colaborările noastre',
+    intro:
+      'Patru exemple de conținut organic și promovare plătită, cu cifre din conturile clienților.',
+    cardButton: 'Vezi proiectul',
+    note: 'Cifrele sunt vizualizări la nivelul conturilor, raportate de Meta pentru perioada indicată, nu persoane unice sau vânzări. Procentele compară cu perioada anterioară de aceeași durată.',
   },
   about: {
     label: 'Despre noi',
-    titleLine: 'Merită să fii',
-    titleItalic: 'relevant!',
+    title: 'Merită să fii relevant!',
     body: [
-      'EVIO Production este o agenție de conținut video și marketing digital creată pentru branduri care vor mai mult decât conținut. Construim povești cinematice, campanii și experiențe vizuale care atrag atenția, transmit emoție și rămân în mintea oamenilor.',
-      'De la idee până la montajul final, combinăm strategia, emoția și calitatea producției pentru a crea materiale care nu doar arată bine, ci construiesc încredere, interes și rezultate.',
+      'EVIO Production este o agenție de marketing cu echipă proprie de producție video și foto. Lucrăm cu afaceri care vor să comunice constant online și au nevoie de un partener care să se ocupe de tot drumul, de la plan până la publicare și promovare.',
+      'Pentru că filmăm, montăm și administrăm comunicarea în aceeași echipă, materialele ajung mai repede online, iar campaniile pornesc de la conținut făcut special pentru ele.',
     ],
-    button: 'Hai să lucrăm împreună',
     pillars: [
-      { title: 'Strategie', text: 'Gândită în jurul obiectivelor tale.' },
-      { title: 'Producție', text: 'Creată cu atenție la fiecare detaliu.' },
-      { title: 'Campanii', text: 'Concepute să atragă atenția.' },
+      { title: 'Strategie', text: 'Plan de comunicare construit pe obiectivele tale.' },
+      { title: 'Producție', text: 'Echipă proprie de filmare, fotografie și montaj.' },
+      { title: 'Promovare', text: 'Social media și campanii administrate de noi.' },
     ],
-    stats: [
-      { number: '3000+', label: 'materiale vizuale realizate' },
-      { number: '5+', label: 'ani de activitate creativă' },
-      { number: '20+', label: 'branduri și afaceri' },
-    ],
-  },
-  services: {
-    label: 'Ce facem',
-    titleLine: 'Producție care mișcă',
-    titleItalic: 'branduri.',
-    intro:
-      'De la videoclipuri cinematice la conținut pentru rețelele sociale și campanii integrate, creăm materiale vizuale gândite să atragă atenția, să transmită emoție și să genereze rezultate.',
-    items: {
-      'brand-films': {
-        title: 'Filme de brand',
-        description:
-          'Videoclipuri cinematice care surprind identitatea brandului tău și lasă o impresie memorabilă în mintea publicului.',
-      },
-      social: {
-        title: 'Conținut pentru rețelele sociale',
-        description:
-          'Conținut video și foto creat pentru platformele sociale, gândit să oprească derularea și să genereze interacțiuni reale.',
-      },
-      ads: {
-        title: 'Materiale pentru reclame',
-        description:
-          'Materiale vizuale cu impact, concepute pentru campanii plătite, lansări și promoții, cu mesaje care încurajează publicul să facă următorul pas.',
-      },
-      events: {
-        title: 'Filmări de eveniment',
-        description:
-          'Filmări profesionale pentru evenimente, lansări și conferințe, surprinse cu energie, precizie și atenție la detalii.',
-      },
-      motion: {
-        title: 'Grafică animată',
-        description:
-          'Animații, titluri și elemente vizuale de brand care adaugă claritate, dinamism și impact conținutului tău.',
-      },
-      campaigns: {
-        title: 'Campanii de marketing',
-        description:
-          'Concepte creative și execuție de la început până la final pentru campanii construite în jurul obiectivelor reale ale afacerii tale.',
-      },
-    },
-    cta: 'Hai să vorbim despre proiectul tău',
-  },
-  work: {
-    label: 'Portofoliu',
-    titleLine: 'Proiecte care vorbesc',
-    titleItalic: 'despre noi.',
-    intro:
-      'Descoperă o selecție de materiale realizate pentru brandurile cu care lucrăm. Fiecare colaborare pornește de la o poveste și un obiectiv diferit.',
-    cardButton: 'Vezi proiectele',
-    playlistLink: 'Vezi selecția pe YouTube',
-    logosLabel: 'Branduri cu care am lucrat',
-    close: 'Închide',
-    viewAll: 'Vezi portofoliul',
-    backHome: 'Înapoi la pagina principală',
-    pageTitle: 'Portofoliu | EVIO Production',
-    pageDescription:
-      'Selecție de materiale video realizate de EVIO Production pentru brandurile cu care lucrăm: filme de brand, conținut social media și campanii.',
+    button: 'Discută cu noi',
   },
   process: {
     label: 'Cum lucrăm',
-    titleLine: 'De la idee',
-    titleItalic: 'la impact.',
+    title: 'Cum lucrăm împreună',
+    intro: 'O colaborare de marketing are cinci etape, pe care le reluăm în fiecare lună.',
     steps: [
       {
-        title: 'Descoperire și strategie',
+        title: 'Planificare',
         description:
-          'Începem prin a înțelege afacerea, publicul și obiectivele tale. Stabilim ce vrem să comunicăm și ce rol va avea conținutul în promovarea brandului.',
-      },
-      {
-        title: 'Concept și pregătire',
-        description:
-          'Construim ideea, scriem scenariul și pregătim filmarea. Stabilim mesajele, cadrele și detaliile de producție înainte să pornim camera.',
+          'Discutăm despre afacerea ta, public și obiective. Stabilim canalele, mesajele și un calendar de conținut pentru perioada următoare.',
       },
       {
         title: 'Producție',
         description:
-          'Punem planul în practică prin filmare, lumină și coordonare atentă. Alegem abordarea potrivită pentru fiecare proiect și surprindem cadrele care susțin povestea.',
+          'Filmăm, fotografiem și realizăm materialele grafice după planul agreat, apoi pregătim fiecare variantă pentru platforma pe care apare.',
       },
       {
-        title: 'Montaj și postproducție',
+        title: 'Publicare',
         description:
-          'Dăm formă materialului prin montaj, culoare, sunet și elemente grafice. Aici construim ritmul și pregătim versiunile potrivite pentru fiecare canal.',
+          'Programăm postările, scriem textele și răspundem comunității, astfel încât conturile tale să rămână active.',
       },
       {
-        title: 'Livrare și pașii următori',
+        title: 'Promovare',
         description:
-          'Livrăm materialele în formatele agreate. În colaborările care includ promovare, continuăm cu publicarea, campaniile și ajustările stabilite împreună.',
+          'Lansăm campaniile plătite către publicul potrivit, testăm mesaje și materiale și direcționăm bugetul spre ce funcționează.',
+      },
+      {
+        title: 'Evaluarea rezultatelor',
+        description:
+          'Îți prezentăm cifrele importante din perioada analizată și stabilim împreună ce păstrăm și ce schimbăm în etapa următoare.',
       },
     ],
   },
-  testimonials: {
-    label: 'Ce spun clienții',
-    title: 'Colaborări povestite de cei cu care lucrăm.',
-  },
   contact: {
-    label: 'Hai să vorbim',
-    titleLine: 'Hai să creăm ceva',
-    titleItalic: 'memorabil.',
+    label: 'Contact',
+    title: 'Hai să discutăm despre afacerea ta',
     intro:
-      'Spune-ne câteva lucruri despre afacerea ta și ce ai vrea să construim împreună. Putem începe cu un proiect sau cu o colaborare pe termen lung.',
+      'Spune-ne pe scurt cu ce se ocupă afacerea ta și de ce ai nevoie. Revenim cu o propunere de colaborare sau cu câteva întrebări ca să o putem pregăti.',
+    emailLabel: 'Email',
+    phoneLabel: 'Telefon',
+    whatsappLabel: 'WhatsApp',
     fields: {
       name: 'Numele tău',
       email: 'Adresa de email',
       phone: 'Telefon',
       company: 'Companie',
       optional: 'opțional',
-      service: 'Ce serviciu te interesează?',
+      service: 'Cu ce te putem ajuta?',
       servicePlaceholder: 'Alege un serviciu',
-      serviceOther: 'Altceva / Nu sunt sigur încă',
-      message: 'Povestește-ne despre proiectul tău',
-      messagePlaceholder: 'Ce vrei să promovăm și ce obiectiv ai?',
+      serviceOther: 'Mai multe servicii / Nu sunt sigur încă',
+      message: 'Despre afacerea ta',
+      messagePlaceholder: 'Ce vrei să promovezi și ce obiectiv ai?',
     },
     submit: 'Trimite mesajul',
     sending: 'Se trimite…',
@@ -458,8 +662,8 @@ const ro: Dictionary = {
     invalidEmail: 'Introdu o adresă de email validă.',
   },
   footer: {
-    tagline: 'Facem brandurile memorabile.',
-    sub: 'Producție video și marketing digital.',
+    tagline: 'Marketing și conținut pentru afacerea ta.',
+    sub: 'Agenție de marketing și producție video.',
     rights: 'Toate drepturile rezervate.',
     contact: 'Contact',
   },
@@ -467,158 +671,160 @@ const ro: Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: 'EVIO Production | Video Production & Digital Marketing',
+    title: 'EVIO Production | Marketing Agency & Video Production',
     description:
-      'Video production, social media content, and marketing campaigns for brands that want to be seen and remembered.',
+      'Communication strategy, video and photo content, social media management, and ad campaigns for your business.',
   },
   nav: {
-    about: 'About us',
     services: 'Services',
-    work: 'Our work',
+    work: 'Portfolio',
+    about: 'About us',
     process: 'How we work',
-    cta: 'Let’s talk',
+    cta: 'Talk to us',
     toggle: 'Open menu',
     toggleClose: 'Close menu',
     langLabel: 'Site language',
   },
   hero: {
-    eyebrow: 'Video Production & Marketing Agency',
-    titleLine: 'We make brands',
-    titleItalic: 'unforgettable.',
-    sub: 'Cinematic video production and marketing campaigns built to make your brand seen, felt, and remembered.',
-    primary: 'View our work',
-    secondary: 'Let’s talk',
-    scroll: 'Explore more',
-    reel: ['PRODUCTION', 'MARKETING', 'STORYTELLING', 'CINEMATIC', 'BRAND', 'CONTENT'],
+    eyebrow: 'Marketing agency · Video production',
+    title: 'Marketing and content for your business.',
+    sub: 'We create video and photo content, manage your social media, and run promotional campaigns, starting from your business goals.',
+    primary: 'View projects',
+    secondary: 'Talk to us',
+    reelLabel: 'From our recent work',
+    play: 'Play video',
+  },
+  services: {
+    label: 'Services',
+    title: 'How we can help',
+    intro:
+      'We can take over all of your business communication or just the part you need right now. Every collaboration starts from your goals.',
+    items: {
+      strategy: {
+        title: 'Strategy & communication',
+        description:
+          'Together we define goals, audience, and messages, then turn them into a communication plan we follow month by month.',
+      },
+      production: {
+        title: 'Video & photo production',
+        description:
+          'Reels, company presentations, products, events, and ads. We handle the concept, filming, photography, and editing.',
+      },
+      social: {
+        title: 'Social media management',
+        description:
+          'We plan posts, write the copy, publish, and manage your accounts so your online presence stays consistent.',
+      },
+      ads: {
+        title: 'Ad campaigns',
+        description:
+          'We set up and manage paid campaigns, test message and creative variations, and report clearly on what they delivered.',
+      },
+      design: {
+        title: 'Graphic design',
+        description:
+          'Materials for online and offline communication: posts, banners, posters, flyers, and other visual identity elements.',
+      },
+      web: {
+        title: 'Websites',
+        description:
+          'Presentation websites and campaign landing pages, easy to use on a phone and connected to the rest of your communication.',
+      },
+    },
+    cta: 'Talk to us about your business',
+  },
+  work: {
+    label: 'Projects',
+    title: 'Clients and projects',
+    intro:
+      'Some of the businesses we work with. Open a collaboration to see what we did and some of the work.',
+    cardButton: 'View collaboration',
+    viewAll: 'View all projects',
+    backHome: 'Back to home',
+    pageTitle: 'Clients and projects | EVIO Production',
+    pageDescription:
+      'The businesses EVIO Production works with and the work created for them: video and photo content, social media, and campaigns.',
+    need: 'What the client needed',
+    did: 'What EVIO did',
+    materials: 'Work',
+    result: 'Results',
+    period: 'Period',
+    screenshots: 'Meta Business Suite screenshots',
+    playlistLink: 'Watch the full selection on YouTube',
+    play: 'Play',
+    close: 'Close',
+  },
+  results: {
+    label: 'Results',
+    title: 'Results from our collaborations',
+    intro: 'Four examples of organic content and paid promotion, with figures from our clients’ accounts.',
+    cardButton: 'View project',
+    note: 'Figures are account-level views reported by Meta for the stated period, not unique people or sales. Percentages compare with the previous period of the same length.',
   },
   about: {
     label: 'About us',
-    titleLine: 'Your brand',
-    titleItalic: 'deserves to matter.',
+    title: 'Your brand deserves to matter.',
     body: [
-      'EVIO Production is a video content and digital marketing agency for brands that want more from their content. We create cinematic stories, campaigns, and visual experiences that capture attention, connect with people, and stay in their minds.',
-      'From the first idea to the final edit, we bring together strategy, emotion, and production quality to create content that looks good and builds trust, interest, and results.',
+      'EVIO Production is a marketing agency with its own video and photo production team. We work with businesses that want to communicate consistently online and need a partner to handle the whole process, from planning to publishing and promotion.',
+      'Because filming, editing, and communication management happen in the same team, content goes live faster and campaigns start from material made specifically for them.',
     ],
-    button: 'Work with us',
     pillars: [
-      { title: 'Strategy', text: 'Built around your goals.' },
-      { title: 'Production', text: 'Crafted with cinematic detail.' },
-      { title: 'Campaigns', text: 'Made to attract attention.' },
+      { title: 'Strategy', text: 'A communication plan built on your goals.' },
+      { title: 'Production', text: 'Our own filming, photography, and editing team.' },
+      { title: 'Promotion', text: 'Social media and campaigns managed by us.' },
     ],
-    stats: [
-      { number: '3000+', label: 'visual assets created' },
-      { number: '5+', label: 'years of creative work' },
-      { number: '20+', label: 'brands & businesses' },
-    ],
-  },
-  services: {
-    label: 'What we do',
-    titleLine: 'Production that',
-    titleItalic: 'moves brands.',
-    intro:
-      'From cinematic videos to social media content and integrated campaigns, we create visuals designed to capture attention, connect with people, and deliver results.',
-    items: {
-      'brand-films': {
-        title: 'Brand films',
-        description:
-          'Cinematic videos that capture your brand’s identity and leave a lasting impression on your audience.',
-      },
-      social: {
-        title: 'Social media content',
-        description:
-          'Video and photography created for social platforms, designed to stop the scroll and spark genuine engagement.',
-      },
-      ads: {
-        title: 'Ad creative',
-        description:
-          'Compelling visuals for paid campaigns, launches, and promotions, with messages that encourage your audience to take the next step.',
-      },
-      events: {
-        title: 'Event coverage',
-        description:
-          'Professional filming for events, launches, and conferences, capturing the energy of each occasion with precision and attention to detail.',
-      },
-      motion: {
-        title: 'Motion graphics',
-        description:
-          'Animations, titles, and branded visual elements that bring clarity, movement, and impact to your content.',
-      },
-      campaigns: {
-        title: 'Marketing campaigns',
-        description:
-          'Creative concepts and execution from start to finish for campaigns built around your business goals.',
-      },
-    },
-    cta: 'Let’s talk about your project',
-  },
-  work: {
-    label: 'Our work',
-    titleLine: 'Work that',
-    titleItalic: 'speaks for us.',
-    intro:
-      'Explore a selection of work created for the brands we work with. Every collaboration begins with a different story and a different goal.',
-    cardButton: 'View the work',
-    playlistLink: 'Watch the selection on YouTube',
-    logosLabel: 'Brands we’ve worked with',
-    close: 'Close',
-    viewAll: 'View full portfolio',
-    backHome: 'Back to home',
-    pageTitle: 'Portfolio | EVIO Production',
-    pageDescription:
-      'A selection of video work by EVIO Production for the brands we work with: brand films, social media content, and campaigns.',
+    button: 'Talk to us',
   },
   process: {
     label: 'How we work',
-    titleLine: 'From idea',
-    titleItalic: 'to impact.',
+    title: 'How we work together',
+    intro: 'A marketing collaboration has five stages, which we repeat every month.',
     steps: [
       {
-        title: 'Discovery & strategy',
+        title: 'Planning',
         description:
-          'We start by understanding your business, audience, and goals. We define what we want to communicate and how the content will support your brand.',
-      },
-      {
-        title: 'Creative development',
-        description:
-          'We develop the concept, write the script, and plan the shoot. We agree on the messages, shots, and production details before the cameras start rolling.',
+          'We talk about your business, audience, and goals. We agree on channels, messages, and a content calendar for the coming period.',
       },
       {
         title: 'Production',
         description:
-          'We bring the plan to life through filming, lighting, and careful direction. We adapt our approach to each project and capture the shots that tell the story.',
+          'We film, photograph, and design the materials according to the plan, then prepare each version for the platform it will appear on.',
       },
       {
-        title: 'Post-production',
+        title: 'Publishing',
         description:
-          'We shape the footage through editing, colour grading, sound, and graphics. This is where we build the pace and prepare the right versions for each channel.',
+          'We schedule posts, write the copy, and reply to your community so your accounts stay active.',
       },
       {
-        title: 'Delivery & next steps',
+        title: 'Promotion',
         description:
-          'We deliver the content in the agreed formats. For projects that include promotion, we continue with publishing, campaigns, and the adjustments we agree on together.',
+          'We launch paid campaigns to the right audience, test messages and creatives, and move the budget toward what works.',
+      },
+      {
+        title: 'Reviewing results',
+        description:
+          'We walk you through the key numbers for the period and decide together what to keep and what to change next.',
       },
     ],
   },
-  testimonials: {
-    label: 'Client feedback',
-    title: 'Hear from the people we work with.',
-  },
   contact: {
-    label: 'Get in touch',
-    titleLine: 'Let’s create something',
-    titleItalic: 'memorable.',
+    label: 'Contact',
+    title: 'Let’s talk about your business',
     intro:
-      'Tell us about your business and what you’d like us to create together. We can start with a single project or a long-term collaboration.',
+      'Tell us briefly what your business does and what you need. We’ll come back with a collaboration proposal or a few questions to help us prepare one.',
+    emailLabel: 'Email',
+    phoneLabel: 'Phone',
+    whatsappLabel: 'WhatsApp',
     fields: {
       name: 'Your name',
       email: 'Email address',
       phone: 'Phone number',
       company: 'Company',
       optional: 'optional',
-      service: 'Which service are you interested in?',
+      service: 'How can we help?',
       servicePlaceholder: 'Select a service',
-      serviceOther: 'Other / Not sure yet',
-      message: 'Tell us about your project',
+      serviceOther: 'Several services / Not sure yet',
+      message: 'About your business',
       messagePlaceholder: 'What would you like to promote, and what is your goal?',
     },
     submit: 'Send message',
@@ -629,8 +835,8 @@ const en: Dictionary = {
     invalidEmail: 'Please enter a valid email address.',
   },
   footer: {
-    tagline: 'We make brands unforgettable.',
-    sub: 'Video production and digital marketing.',
+    tagline: 'Marketing and content for your business.',
+    sub: 'Marketing agency and video production.',
     rights: 'All rights reserved.',
     contact: 'Contact',
   },

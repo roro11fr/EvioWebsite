@@ -1,24 +1,22 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Syne } from 'next/font/google';
-import Grain from '@/components/layout/Grain';
-import CustomCursor from '@/components/layout/CustomCursor/CustomCursor';
+import { Manrope, Sora } from 'next/font/google';
 import Nav from '@/components/layout/Nav/Nav';
 import Footer from '@/components/layout/Footer/Footer';
 import { dictionaries, homePath, portfolioPath, type Lang } from '@/lib/data';
 import '@/app/globals.css';
 
 // ── Fonts ────────────────────────────────────────────────────
-const cormorant = Cormorant_Garamond({
+// Headings: Sora (clear, firm geometric sans). Body: Manrope (readable at small sizes).
+const sora = Sora({
   subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400', '600'],
-  style: ['normal', 'italic'],
+  weight: ['600', '700'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const syne = Syne({
+const manrope = Manrope({
   subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-body',
   display: 'swap',
 });
@@ -64,10 +62,8 @@ export default function SiteShell({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={lang} className={`${cormorant.variable} ${syne.variable}`}>
+    <html lang={lang} className={`${sora.variable} ${manrope.variable}`}>
       <body>
-        <Grain />
-        <CustomCursor />
         <Nav lang={lang} />
         <main>{children}</main>
         <Footer lang={lang} />

@@ -13,7 +13,7 @@
 }
 
 .nav.scrolled {
-  background: rgba(8, 8, 8, 0.9);
+  background: rgba(28, 28, 34, 0.92);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--clr-border);
 }
@@ -36,25 +36,26 @@
 }
 
 .links li a {
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--clr-muted);
+  color: var(--clr-text-2);
   transition: color 0.2s;
 }
 .links li a:hover,
-.links li a[aria-current='page'] { color: var(--clr-cream); }
+.links li a[aria-current='page'] { color: var(--clr-text); }
 
 /* CTA link */
 .cta {
-  padding: 0.55rem 1.4rem !important;
-  background: var(--clr-gold) !important;
-  color: var(--clr-bg) !important;
+  display: inline-block;
+  padding: 0.7rem 1.3rem !important;
+  border-radius: 999px;
+  background: var(--clr-accent) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
   transition: background 0.2s, transform 0.2s !important;
 }
 .cta:hover {
-  background: var(--clr-cream) !important;
+  background: var(--clr-accent-hover) !important;
   transform: translateY(-1px) !important;
 }
 
@@ -69,18 +70,18 @@
 .lang {
   display: flex;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
 }
 .langItem { display: flex; align-items: center; }
-.langSep  { color: var(--clr-muted); margin-inline: 0.45rem; }
-.langActive { color: var(--clr-gold); }
+.langSep  { color: var(--clr-text-2); margin-inline: 0.45rem; }
+.langActive { color: var(--clr-accent-text); }
 .lang a {
-  color: var(--clr-muted);
+  color: var(--clr-text-2);
   transition: color 0.2s;
 }
-.lang a:hover { color: var(--clr-cream); }
+.lang a:hover { color: var(--clr-text); }
 
 /* Hamburger toggle */
 .toggle {
@@ -93,7 +94,7 @@
   display: block;
   width: 24px;
   height: 1.5px;
-  background: var(--clr-cream);
+  background: var(--clr-text);
   transition: transform 0.3s, opacity 0.3s;
 }
 
@@ -112,7 +113,7 @@
     left: 0;
     right: 0;
     height: calc(100dvh - var(--nav-h));
-    background: rgba(8, 8, 8, 0.98);
+    background: rgba(28, 28, 34, 0.98);
     visibility: hidden;
     flex-direction: column;
     justify-content: center;
@@ -121,7 +122,7 @@
     transition: transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
   }
   .links.open { transform: none; visibility: visible; transition-delay: 0s; }
-  .links li a  { font-size: 1rem; }
+  .links li a  { font-size: 1.15rem; }
 }
 
 /* Tighter desktop spacing so the longer Romanian labels fit */

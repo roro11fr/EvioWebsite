@@ -12,24 +12,19 @@ export default function Process({ lang }: { lang: Lang }) {
         <div className={styles.header}>
           <Reveal>
             <SectionLabel>{t.label}</SectionLabel>
+            <h2 className="sectionTitle">{t.title}</h2>
           </Reveal>
           <Reveal delay={1}>
-            <h2 className={styles.title}>
-              {t.titleLine}<br /><em>{t.titleItalic}</em>
-            </h2>
+            <p className="sectionIntro">{t.intro}</p>
           </Reveal>
         </div>
 
         <ol className={styles.steps}>
           {t.steps.map((step, i) => (
-            <Reveal key={step.title} delay={(i % 5) as 0|1|2|3|4} as="li">
-              <div className={styles.step}>
-                <div className={styles.stepNum} aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
-                <div className={styles.stepContent}>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              </div>
+            <Reveal key={step.title} delay={(i % 5) as 0 | 1 | 2 | 3 | 4} as="li" className={styles.step}>
+              <span className={styles.num} aria-hidden="true">{i + 1}</span>
+              <h3 className={styles.stepTitle}>{step.title}</h3>
+              <p className={styles.stepText}>{step.description}</p>
             </Reveal>
           ))}
         </ol>

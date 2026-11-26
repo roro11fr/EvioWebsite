@@ -1,7 +1,7 @@
 import Reveal from '@/components/ui/Reveal/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel/SectionLabel';
 import Button from '@/components/ui/Button/Button';
-import { dictionaries, SERVICE_KEYS, serviceIcons, type Lang } from '@/lib/data';
+import { dictionaries, SERVICE_KEYS, type Lang } from '@/lib/data';
 import styles from './Services.module.css';
 
 export default function Services({ lang }: { lang: Lang }) {
@@ -13,29 +13,26 @@ export default function Services({ lang }: { lang: Lang }) {
         <div className={styles.header}>
           <Reveal>
             <SectionLabel>{t.label}</SectionLabel>
+            <h2 className="sectionTitle">{t.title}</h2>
           </Reveal>
           <Reveal delay={1}>
-            <h2 className={styles.title}>
-              {t.titleLine}<br /><em>{t.titleItalic}</em>
-            </h2>
-          </Reveal>
-          <Reveal delay={2}>
-            <p className={styles.intro}>{t.intro}</p>
+            <p className="sectionIntro">{t.intro}</p>
           </Reveal>
         </div>
 
-        <div className={styles.grid}>
+        <ul className={styles.grid}>
           {SERVICE_KEYS.map((key, i) => (
-            <Reveal key={key} delay={(i % 6) as 0|1|2|3|4|5} as="article">
-              <div className={styles.card}>
-                <span className={styles.cardNumber}>{String(i + 1).padStart(2, '0')}</span>
-                <span className={styles.cardIcon} aria-hidden="true">{serviceIcons[key]}</span>
+            <Reveal key={key} delay={(i % 3) as 0 | 1 | 2} as="li" className={styles.item}>
+              <article className={styles.card}>
+                <span className={styles.number} aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <h3 className={styles.cardTitle}>{t.items[key].title}</h3>
                 <p className={styles.cardDesc}>{t.items[key].description}</p>
-              </div>
+              </article>
             </Reveal>
           ))}
-        </div>
+        </ul>
 
         <Reveal className={styles.cta}>
           <Button href="#contact" variant="outline">{t.cta}</Button>

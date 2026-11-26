@@ -3,8 +3,22 @@
 import { useState, type FormEvent, type ChangeEvent } from 'react';
 import Reveal from '@/components/ui/Reveal/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel/SectionLabel';
-import { dictionaries, INSTAGRAM_URL, SERVICE_KEYS, type Lang } from '@/lib/data';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  dictionaries,
+  INSTAGRAM_URL,
+  PHONE_HAS_WHATSAPP,
+  SERVICE_KEYS,
+  type Lang,
+} from '@/lib/data';
 import styles from './Contact.module.css';
+
+/** "+40712345678" → "+40 712 345 678" for display. */
+function formatPhone(phone: string): string {
+  const m = phone.replace(/\s+/g, '').match(/^(\+\d{2})(\d{3})(\d{3})(\d{3,})$/);
+  return m ? `${m[1]} ${m[2]} ${m[3]} ${m[4]}` : phone;
+}
 
 interface FormState {
   name: string;
@@ -103,27 +117,54 @@ export default function Contact({ lang }: { lang: Lang }) {
           <div className={styles.left}>
             <Reveal>
               <SectionLabel>{t.label}</SectionLabel>
+              <h2 className="sectionTitle">{t.title}</h2>
             </Reveal>
             <Reveal delay={1}>
-              <h2 className={styles.title}>
-                {t.titleLine}<br /><em>{t.titleItalic}</em>
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
               <p className={styles.intro}>{t.intro}</p>
             </Reveal>
-            <Reveal delay={3}>
-              <div className={styles.links}>
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  <span className={styles.linkIcon} aria-hidden="true">◈</span>
-                  @evioproduction
-                </a>
-              </div>
+            <Reveal delay={2}>
+              <ul className={styles.links}>
+                {CONTACT_EMAIL && (
+                  <li>
+                    <a href={`mailto:${CONTACT_EMAIL}`} className={styles.link}>
+                      <span className={styles.linkLabel}>{t.emailLabel}</span>
+                      {CONTACT_EMAIL}
+                    </a>
+                  </li>
+                )}
+                {CONTACT_PHONE && (
+                  <li>
+                    <a href={`tel:${CONTACT_PHONE.replace(/\s+/g, '')}`} className={styles.link}>
+                      <span className={styles.linkLabel}>{t.phoneLabel}</span>
+                      {formatPhone(CONTACT_PHONE)}
+                    </a>
+                  </li>
+                )}
+                {CONTACT_PHONE && PHONE_HAS_WHATSAPP && (
+                  <li>
+                    <a
+                      href={`https://wa.me/${CONTACT_PHONE.replace(/\D/g, '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.link}
+                    >
+                      <span className={styles.linkLabel}>{t.whatsappLabel}</span>
+                      {formatPhone(CONTACT_PHONE)}
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.link}
+                  >
+                    <span className={styles.linkLabel}>Instagram</span>
+                    @evioproduction
+                  </a>
+                </li>
+              </ul>
             </Reveal>
           </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Reveal from '@/components/ui/Reveal/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel/SectionLabel';
 import Button from '@/components/ui/Button/Button';
@@ -13,50 +13,30 @@ import {
   type Client,
   type Lang,
 } from '@/lib/data';
+import CollaborationDialog, { Logo } from './CollaborationDialog';
 import styles from './Work.module.css';
 
-function embedUrl(client: Client): string {
-  const base = 'https://www.youtube.com/embed/';
-  const params = 'autoplay=1&rel=0&modestbranding=1&playsinline=1';
-  return 'list' in client.embed
-    ? `${base}videoseries?list=${client.embed.list}&${params}`
-    : `${base}${client.embed.video}?${params}`;
-}
-
-/** Custom cover from /public/portfolio, otherwise the full-resolution YouTube thumbnail. */
-function coverUrl(client: Client): string {
-  return client.poster
-    ? `/portfolio/${client.poster}`
-    : `https://i.ytimg.com/vi/${client.thumb}/maxresdefault.jpg`;
-}
-
 /**
- * `home`: a teaser with the first FEATURED_COUNT projects and a link to the full page.
- * `page`: the dedicated portfolio page with every project.
+ * `home`: the first FEATURED_COUNT collaborations and a link to the full page.
+ * `page`: the dedicated projects page with every collaboration.
  */
 export default function Work({ lang, variant = 'home' }: { lang: Lang; variant?: 'home' | 'page' }) {
-  const t = dictionaries[lang].work;
+  const dict = dictionaries[lang];
+  const t = dict.work;
   const isPage = variant === 'page';
   const shown = isPage ? clients : clients.slice(0, FEATURED_COUNT);
   const Heading = isPage ? 'h1' : 'h2';
-  const [active, setActive] = useState<Client | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Open / close the native <dialog> (focus trap, Esc and backdrop handled by the browser).
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (active && !dialog.open) dialog.showModal();
-    if (!active && dialog.open) dialog.close();
-    document.body.style.overflow = active ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [active]);
+  const [active, setActive] = useState<Client | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const close = () => {
     setActive(null);
     triggerRef.current?.focus();
   };
+
+  const servicesLine = (client: Client) =>
+    [...client.services.map((k) => dict.services.items[k].title), client.format[lang]].join(' · ');
 
   return (
     <section className={`${styles.work} section ${isPage ? styles.page : ''}`} id="work">
@@ -64,54 +44,45 @@ export default function Work({ lang, variant = 'home' }: { lang: Lang; variant?:
         <div className={styles.header}>
           <Reveal>
             <SectionLabel>{t.label}</SectionLabel>
+            <Heading className="sectionTitle">{t.title}</Heading>
           </Reveal>
           <Reveal delay={1}>
-            <Heading className={styles.title}>
-              {t.titleLine}<br /><em>{t.titleItalic}</em>
-            </Heading>
-          </Reveal>
-          <Reveal delay={2}>
-            <p className={styles.intro}>{t.intro}</p>
+            <p className="sectionIntro">{t.intro}</p>
           </Reveal>
         </div>
-      </div>
 
-      <ul className={styles.grid}>
-        {shown.map((client, i) => (
-          <Reveal key={client.name} delay={(i % 3) as 0 | 1 | 2} as="li" className={styles.item}>
-            <button
-              type="button"
-              className={styles.card}
-              onClick={(e) => {
-                triggerRef.current = e.currentTarget;
-                setActive(client);
-              }}
-              aria-haspopup="dialog"
-            >
-              <div className={styles.thumb}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- remote YouTube thumbnail or static cover */}
-                <img
-                  src={coverUrl(client)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className={styles.image}
-                />
-                <div className={styles.overlay} aria-hidden="true">
-                  <span className={styles.play}>▶</span>
-                </div>
-              </div>
-              <div className={styles.info}>
-                <h3 className={styles.itemTitle}>{client.name}</h3>
-                <span className={styles.cardButton}>{t.cardButton} →</span>
-              </div>
-            </button>
-          </Reveal>
-        ))}
-      </ul>
+        <ul className={styles.grid}>
+          {shown.map((client, i) => (
+            <Reveal key={client.slug} delay={(i % 3) as 0 | 1 | 2} as="li" className={styles.item}>
+              <button
+                type="button"
+                className={styles.card}
+                aria-haspopup="dialog"
+                onClick={(e) => {
+                  triggerRef.current = e.currentTarget;
+                  setActive(client);
+                }}
+              >
+                <span className={styles.logoBox}>
+                  <Logo client={client} />
+                </span>
+                <span className={styles.cardBody}>
+                  {client.logo && <span className={styles.cardName}>{client.name}</span>}
+                  <span className={styles.cardServices}>{servicesLine(client)}</span>
+                  {client.caseStudy && (
+                    <span className={styles.cardResult}>
+                      <strong>{client.caseStudy.headline.value}</strong>{' '}
+                      {client.caseStudy.headline.label[lang]}
+                    </span>
+                  )}
+                  <span className={styles.cardLink}>{t.cardButton} →</span>
+                </span>
+              </button>
+            </Reveal>
+          ))}
+        </ul>
 
-      <div className={`container ${styles.footerCta}`}>
-        <Reveal>
+        <Reveal className={styles.footerCta}>
           {isPage ? (
             <Button href={homePath[lang]} variant="outline">← {t.backHome}</Button>
           ) : (
@@ -120,42 +91,7 @@ export default function Work({ lang, variant = 'home' }: { lang: Lang; variant?:
         </Reveal>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        className={styles.dialog}
-        aria-label={active?.name}
-        onClose={() => active && close()}
-        onClick={(e) => {
-          // Click on the backdrop closes the dialog
-          if (e.target === e.currentTarget) close();
-        }}
-      >
-        {active && (
-          <div className={styles.dialogInner}>
-            <div className={styles.dialogHead}>
-              <h3 className={styles.dialogTitle}>{active.name}</h3>
-              <button type="button" className={styles.close} onClick={close}>
-                {t.close} ✕
-              </button>
-            </div>
-            <div className={`${styles.player} ${active.vertical ? styles.vertical : ''}`}>
-              <iframe
-                src={embedUrl(active)}
-                title={active.name}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              />
-            </div>
-            <a
-              href={active.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.ytLink}
-            >
-              {t.playlistLink} ↗
-            </a>
-          </div>
-        )}
-      </dialog>
+      <CollaborationDialog client={active} lang={lang} onClose={close} />
     </section>
   );
 }

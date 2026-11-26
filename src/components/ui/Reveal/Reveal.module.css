@@ -8,3 +8,8 @@
   opacity: 1;
   transform: none;
 }
+
+/* No entrance motion for people who ask for less of it */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
